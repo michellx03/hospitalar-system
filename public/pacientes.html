@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro de Pacientes</title>
+
+<link rel="stylesheet" href="/css/pacientes.css">
+</head>
+
+<body>
+
+<header>
+    👤 Cadastro de Pacientes
+    <a href="/cadastros">⬅ Voltar</a>
+</header>
+
+<div class="container">
+
+    <!-- FORMULÁRIO -->
+    <div class="card">
+        <h2>➕ Novo Paciente</h2>
+
+        <label>Nome completo</label>
+        <input id="nome" placeholder="Nome completo">
+
+        <label>RG</label>
+        <input id="rg" placeholder="RG">
+
+        <label>CPF</label>
+        <input id="cpf" placeholder="CPF">
+
+        <label>Nome da mãe</label>
+        <input id="mae" placeholder="Nome da mãe">
+
+        <label>Nome do pai</label>
+        <input id="pai" placeholder="Nome do pai">
+
+        <label>Data de nascimento</label>
+        <input id="nascimento" type="date">
+
+        <label>Telefone</label>
+        <input id="telefone" placeholder="Telefone">
+
+        <label>Endereço</label>
+        <input id="endereco" placeholder="Endereço">
+
+        <label>Sexo</label>
+        <select id="sexo">
+            <option value="">Selecione</option>
+            <option>Masculino</option>
+            <option>Feminino</option>
+        </select>
+
+        <button onclick="salvarPaciente()">
+            Salvar Paciente
+        </button>
+
+        <button onclick="novoPaciente()" style="background:#6c757d;">
+            Novo
+        </button>
+    </div>
+
+    <!-- LISTA -->
+    <div class="card">
+        <h2>📋 Pacientes Cadastrados</h2>
+        <div id="lista"></div>
+    </div>
+
+</div>
+
+<script src="/js/pacientes.js"></script>
+</body>
+</html>
