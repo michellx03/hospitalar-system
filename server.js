@@ -1,54 +1,126 @@
-// Criando Servidor WEB com Express
 const express = require("express");
 const path = require("path");
+const fs = require("fs");
 
 const app = express();
 const PORT = 3000;
 
-// Arquivos estáticos
+app.use(express.json()); // 👈 IMPORTANTE
+
+const filePath = path.join(__dirname, "pacientes.json");
+
+let pacientes = [];
+
+// CARREGAR AO INICIAR SERVIDOR
+function carregarPacientes() {
+    if (fs.existsSync(filePath)) {
+        const data = fs.readFileSync(filePath, "utf8");
+        pacientes = JSON.parse(data || "[]");
+    }
+}
+
+// SALVAR NO ARQUIVO
+function salvarArquivo() {
+    fs.writeFileSync(filePath, JSON.stringify(pacientes, null, 2));
+}
+
+/* -----------------------------------
+----- ROTAS DE ACESSO ----------------
+------------------------------------*/
+
 app.use(express.static(path.join(__dirname, "public")));
 
-// Página inicial
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// Página Secretarias
 app.get("/secretarias", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "secretarias.html"));
 });
 
-// Página Médicos
 app.get("/medicos", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "medicos.html"));
 });
 
-// Página Cadastro Geral
 app.get("/cadastros", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "cadastro-gerais.html"));
 });
 
-//Página Cadastro Pacientes
 app.get("/pacientes", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "pacientes.html"));
 });
 
-//Página Cadastro Convenios
 app.get("/convenios", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "convenios.html"));
 });
 
-//Página Cadastro Produtos
 app.get("/produtos", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "produtos.html"));
 });
 
-//Página Cadastro Itens Hospitalar
 app.get("/itens", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "itens.html"));
 });
 
-// Iniciar servidor
+/* -----------------------------------
+----- API PACIENTES ------------------
+------------------------------------*/
+
+app.post("/api/pacientes", (req, res) => {
+    const paciente = req.body;
+
+    paciente.id = Date.now();
+
+    pacientes.push(paciente);
+
+    salvarArquivo();
+
+    res.json(paciente);
+});
+
+app.get("/api/pacientes", (req, res) => {
+    res.json(pacientes);
+});
+
+// Excluir Paciente
+app.delete("/api/pacientes/:id", (req, res) => {
+
+    const id = Number(req.params.id);
+
+    pacientes = pacientes.filter(p => p.id !== id);
+
+    salvarArquivo();
+
+    res.json({ ok: true });
+});
+
+// Alterar Paciente
+app.put("/api/pacientes/:id", (req, res) => {
+
+    const id = Number(req.params.id);
+
+    const index = pacientes.findIndex(p => p.id === id);
+
+    if (index !== -1) {
+        pacientes[index] = {
+            ...pacientes[index],
+            ...req.body
+        };
+
+        salvarArquivo();
+
+        res.json(pacientes[index]);
+    } else {
+        res.status(404).json({ error: "Paciente não encontrado" });
+    }
+});
+
+/* -----------------------------------
+----- INICIAR SERVIDOR --------------
+------------------------------------*/
+
+carregarPacientes();
+
 app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
 });

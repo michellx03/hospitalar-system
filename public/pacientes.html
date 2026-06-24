@@ -11,7 +11,9 @@
 
 <header>
     👤 Cadastro de Pacientes
-    <a href="/cadastros">⬅ Voltar</a>
+    <a href="/cadastros" class="btn-voltar">
+        ⬅ Voltar
+    </a>
 </header>
 
 <div class="container">
@@ -44,6 +46,12 @@
         <label>Endereço</label>
         <input id="endereco" placeholder="Endereço">
 
+        <label>Cidade</label>
+        <input id="cidade" placeholder="Cidade">
+
+        <label>Estado</label>
+        <input id="estado" placeholder="Estado">
+
         <label>Sexo</label>
         <select id="sexo">
             <option value="">Selecione</option>
@@ -61,10 +69,23 @@
     </div>
 
     <!-- LISTA -->
+
     <div class="card">
-        <h2>📋 Pacientes Cadastrados</h2>
-        <div id="lista"></div>
-    </div>
+
+    <h2>📋 Pacientes Cadastrados</h2>
+
+    <!-- PESQUISA DENTRO DO CARD -->
+    <input 
+        type="text" 
+        id="busca" 
+        placeholder="🔍 Pesquisar por nome ou CPF..."
+        onkeyup="filtrarPacientes()"
+    >
+
+    <!-- LISTA -->
+    <div id="lista"></div>
+
+</div>
 
 </div>
 

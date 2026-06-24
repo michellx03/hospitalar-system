@@ -2,6 +2,7 @@ body{
     margin:0;
     font-family:Arial;
     background:#eef5f9;
+    padding:0 10px; /* 👈 pequeno respiro geral */
 }
 
 header{
@@ -16,10 +17,18 @@ header{
 /* GRID PRINCIPAL (OS 2 PAINÉIS) */
 .container{
     display:grid;
-    grid-template-columns: 1fr 1.3fr;
+    grid-template-columns: 1fr 1fr; /* equilíbrio perfeito */
     gap:20px;
-    padding:30px;
-    align-items:start;
+
+    max-width:1300px;
+    margin:20px auto;
+    padding:0 20px;
+    box-sizing:border-box;
+}
+
+.container .card:first-child{
+    padding-left: 30px;
+    padding-right: 30px;
 }
 
 /* CARD */
@@ -113,4 +122,48 @@ button:nth-of-type(2){
 .paciente button:nth-child(2){
     background:#dc3545;
     color:white;
+}
+
+#busca{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+#busca:focus{
+    border-color:#0d6efd;
+}
+
+#busca{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    font-size:14px;
+}
+
+#busca:focus{
+    border-color:#0d6efd;
+}
+
+.btn-voltar{
+    background:#ffffff;
+    color:#0d6efd;
+    padding:8px 14px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    border:2px solid rgba(255,255,255,0.6);
+    transition:0.3s;
+}
+
+.btn-voltar:hover{
+    background:#0d6efd;
+    color:#fff;
+    transform:scale(1.05);
 }
